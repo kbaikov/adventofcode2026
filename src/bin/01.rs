@@ -1,13 +1,39 @@
-pub fn part_one(input: &str) -> Option<isize> {
-    let mut counter: isize = 0;
+use std::collections::HashMap;
 
-    Some(counter)
+pub fn part_one(input: &str) -> Option<usize> {
+    let mut counter: HashMap<_, usize> = HashMap::new();
+
+    input
+        .lines()
+        .for_each(|item| *counter.entry(item).or_default() += 1);
+
+    let mut counter_vec: Vec<_> = counter.iter().collect();
+    counter_vec.sort_by(|a, b| b.1.cmp(&a.1));
+    let ids: Vec<_> = counter_vec.into_iter().map(|(id, _)| id).collect();
+    let t: usize = ids[..3]
+        .into_iter()
+        .map(|a| a.parse::<usize>().unwrap())
+        .product();
+
+    Some(t)
 }
 
-pub fn part_two(input: &str) -> Option<isize> {
-    let mut counter: isize = 0;
+pub fn part_two(input: &str) -> Option<usize> {
+    let mut counter: HashMap<_, usize> = HashMap::new();
 
-    Some(counter)
+    input
+        .lines()
+        .for_each(|item| *counter.entry(item).or_default() += 1);
+
+    let mut counter_vec: Vec<_> = counter.iter().collect();
+    counter_vec.sort_by_key(|a| a.1);
+    let ids: Vec<_> = counter_vec.into_iter().map(|(id, _)| id).collect();
+    let t: usize = ids[..3]
+        .into_iter()
+        .map(|a| a.parse::<usize>().unwrap())
+        .product();
+
+    Some(t)
 }
 
 fn main() {
@@ -63,6 +89,6 @@ mod tests {
     #[test]
     fn test_part_two() {
         let result = part_two(INPUT);
-        assert_eq!(result, Some(6));
+        assert_eq!(result, Some(193050));
     }
 }
