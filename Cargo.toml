@@ -1,0 +1,13 @@
+[package]
+name = "adventofcode2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[lints.clippy]
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+pedantic = { level = "deny", priority = -1 }
+uninlined_format_args = "allow"
