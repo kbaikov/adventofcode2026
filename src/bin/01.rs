@@ -8,10 +8,10 @@ pub fn part_one(input: &str) -> Option<usize> {
         .for_each(|item| *counter.entry(item).or_default() += 1);
 
     let mut counter_vec: Vec<_> = counter.iter().collect();
-    counter_vec.sort_by(|a, b| b.1.cmp(&a.1));
+    counter_vec.sort_by(|a, b| b.1.cmp(a.1));
     let ids: Vec<_> = counter_vec.into_iter().map(|(id, _)| id).collect();
     let t: usize = ids[..3]
-        .into_iter()
+        .iter()
         .map(|a| a.parse::<usize>().unwrap())
         .product();
 
@@ -29,7 +29,7 @@ pub fn part_two(input: &str) -> Option<usize> {
     counter_vec.sort_by_key(|a| a.1);
     let ids: Vec<_> = counter_vec.into_iter().map(|(id, _)| id).collect();
     let t: usize = ids[..3]
-        .into_iter()
+        .iter()
         .map(|a| a.parse::<usize>().unwrap())
         .product();
 
