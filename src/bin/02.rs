@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 pub fn part_one(input: &str) -> Option<usize> {
     let mut total = 0;
     let lookup = "roygbv";
@@ -19,7 +21,23 @@ pub fn part_one(input: &str) -> Option<usize> {
 }
 
 pub fn part_two(input: &str) -> Option<usize> {
-    Some(16)
+    let input = input.trim();
+    // let lookup = HashMap::from([('r', 6), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
+    let mut counter: HashMap<char, usize> = HashMap::new();
+
+    input
+        .trim()
+        .chars()
+        .for_each(|item| *counter.entry(item).or_default() += 1);
+
+    // from https://nickymeuleman.netlify.app/blog/aoc2026-day02/
+    let loss = "oygbv"
+        .chars()
+        .into_iter()
+        .position(|c| input.contains(c))
+        .map_or(0, |i| 5 - i);
+
+    Some(input.len() * 6 - loss)
 }
 
 fn main() {
@@ -44,11 +62,10 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
-    const INPUT: &str = "obbvb";
 
     #[test]
     fn test_part_one() {
-        let t: Vec<(&str, usize)> = vec![
+        let t = vec![
             ("obbvb", 16),
             ("roygbv", 11),
             ("vbgyor", 30),
@@ -62,7 +79,15 @@ mod tests {
 
     #[test]
     fn test_part_two() {
-        let result = part_two(INPUT);
-        assert_eq!(result, Some(193050));
+        let t = vec![
+            ("rybryb", 32),
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
+            ("roygbvroygbvroygbv", 103),
+        ];
+        for r in t {
+            let result = part_two(r.0);
+            assert_eq!(result, Some(r.1));
+        }
     }
 }
