@@ -2,6 +2,10 @@
 name = "adventofcode2026"
 version = "0.1.0"
 edition = "2024"
+publish = false
+
+[lib]
+doctest = false
 
 [dependencies]
 
@@ -9,5 +13,6 @@ edition = "2024"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 must_use_candidate = "allow"
+nursery = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 uninlined_format_args = "allow"
