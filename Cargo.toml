@@ -9,6 +9,9 @@ doctest = false
 
 [dependencies]
 
+[dev-dependencies]
+rstest = "*"
+
 [lints.clippy]
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"

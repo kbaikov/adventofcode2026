@@ -62,32 +62,23 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rstest::rstest;
 
-    #[test]
-    fn test_part_one() {
-        let t = vec![
-            ("obbvb", 16),
-            ("roygbv", 11),
-            ("vbgyor", 30),
-            ("vvvvvv", 35),
-        ];
-        for r in t {
-            let result = part_one(r.0);
-            assert_eq!(result, Some(r.1));
-        }
+    #[rstest]
+    #[case("obbvb", 16)]
+    #[case("roygbv", 11)]
+    #[case("vbgyor", 30)]
+    #[case("vvvvvv", 35)]
+    fn test_part_one(#[case] input: &str, #[case] expected: usize) {
+        assert_eq!(expected, part_one(input).unwrap());
     }
 
-    #[test]
-    fn test_part_two() {
-        let t = vec![
-            ("rybryb", 32),
-            ("vrvbvg", 33),
-            ("groovyyoyo", 55),
-            ("roygbvroygbvroygbv", 103),
-        ];
-        for r in t {
-            let result = part_two(r.0);
-            assert_eq!(result, Some(r.1));
-        }
+    #[rstest]
+    #[case("rybryb", 32)]
+    #[case("vrvbvg", 33)]
+    #[case("groovyyoyo", 55)]
+    #[case("roygbvroygbvroygbv", 103)]
+    fn test_part_two(#[case] input: &str, #[case] expected: usize) {
+        assert_eq!(expected, part_two(input).unwrap());
     }
 }
