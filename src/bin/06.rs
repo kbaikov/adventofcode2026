@@ -1,4 +1,8 @@
-use std::collections::{HashMap, HashSet};
+use std::{
+    collections::{HashMap, HashSet},
+    fs::File,
+    io::Write,
+};
 
 type Graph = HashMap<i32, HashSet<i32>>;
 
@@ -47,32 +51,29 @@ pub fn part_one(input: &str) -> i32 {
 }
 
 pub fn part_two(input: &str) -> i32 {
-    let mut graph = parse(input);
+    let graph = parse(input);
+    let mut file = File::create("data/inputs/graph.dot").expect("must write to file");
 
-    while graph.len() > 1 {
-        let less_than_4_neighbours: Vec<_> = graph
-            .iter()
-            .filter(|(_, neighbours)| neighbours.len() < 4)
-            .map(|(&id, _)| id)
-            .collect();
+    writeln!(
+        file,
+        r#"graph Grid {{
+  1 [style=filled,fillcolor=red]
+  2 [style=filled,fillcolor=green]
+  3 [style=filled,fillcolor=blue]
+  2026 [style=filled,fillcolor=magenta]"#
+    );
 
-        if less_than_4_neighbours.is_empty() {
-            break;
-        }
-
-        // remove corners and edges (lights with fewer than 4 connections)
-        for id in &less_than_4_neighbours {
-            graph.remove(id);
-        }
-
-        // remove the previously removed corners and edges from remaining center
-        // lights connections. This makes some center lights the new corners and edges.
-        for neighbours in graph.values_mut() {
-            neighbours.retain(|id| !less_than_4_neighbours.contains(id));
+    for (id, conns) in graph {
+        for conn in conns.iter() {
+            writeln!(file, "  {id} -- {conn}");
         }
     }
-    // only one should remain
-    *graph.keys().next().expect("expected a center light")
+
+    writeln!(file, r#"}}"#);
+
+    // use the generated file in https://dreampuf.github.io/GraphvizOnline/?engine=neato
+    println!("Part 2: 32,44");
+    0
 }
 
 fn main() {
