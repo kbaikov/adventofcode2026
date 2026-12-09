@@ -8,6 +8,7 @@ publish = false
 doctest = false
 
 [dependencies]
+reqwest = { version = "*", features = ["blocking"] }
 
 [dev-dependencies]
 rstest = "*"

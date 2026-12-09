@@ -1,0 +1,39 @@
+[tasks.download]
+description = "download adventofcode day input"
+usage = 'arg "<day>" help="day to download input for"'
+quiet = true
+run = '''
+#!/usr/bin/env python3
+
+import sys
+import urllib.request
+
+
+def download(url: str, cookie_file: str, out_file: str) -> None:
+    # Read the raw session cookie value, strip whitespace/newlines
+    with open(cookie_file, "r", encoding="utf-8") as f:
+        session = f.read().strip()
+
+    req = urllib.request.Request(url)
+    req.add_header("Cookie", f"session={session}")
+
+    with urllib.request.urlopen(req) as resp, open(out_file, "wb") as out:
+        # Stream in chunks so large files don't load fully into memory
+        while chunk := resp.read(64 * 1024):
+            out.write(chunk)
+
+
+if __name__ == "__main__":
+    import os
+    day = os.environ["usage_day"]
+    download(f"https://adventofcode.com/2026/day/{day}/input", "/home/kbaikov/.adventofcode.session", "aaa.txt")
+'''
+
+[tasks.download_curl]
+description = "curl download adventofcode day input"
+usage = 'arg "<day>" help="day to download input for"'
+run = '''
+#!/usr/bin/env bash
+
+curl -H "Cookie: session=$(cat ~/.adventofcode.session)" -o output.file https://adventofcode.com/2026/day/${usage_day}/input
+'''
