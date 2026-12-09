@@ -28,6 +28,10 @@ pub fn part_one(input: &str) -> usize {
 }
 
 // from https://nickymeuleman.netlify.app/blog/aoc2026-day03/
+#[allow(clippy::cast_precision_loss)]
+#[allow(clippy::cast_possible_wrap)]
+#[allow(clippy::cast_possible_truncation)]
+#[allow(clippy::cast_sign_loss)]
 pub fn part_two(input: &str) -> usize {
     let grid: Vec<Vec<char>> = input.lines().map(|line| line.chars().collect()).collect();
     let rows = grid.len() as i32;

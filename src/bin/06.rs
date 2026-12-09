@@ -11,7 +11,7 @@ type Point = (i64, i64);
 fn parse(input: &str) -> Graph {
     let mut result = Graph::default();
     for entry in input.trim().lines() {
-        let (from, to) = entry.split_once("-").unwrap();
+        let (from, to) = entry.split_once('-').unwrap();
         let from = from.parse().unwrap();
         for id in to.split(',').map(|s| s.parse().unwrap()) {
             result.entry(from).or_default().insert(id);
@@ -53,6 +53,7 @@ fn part_one(input: &str) -> i32 {
 
 /// Give every light a position.
 /// The orientation is arbitrary (we may walk the first edge in either direction)
+#[allow(clippy::cast_possible_wrap)]
 fn build_grid(graph: &Graph) -> HashMap<i32, Point> {
     let size = graph.len().isqrt() as i64;
     let corner = *graph
@@ -95,7 +96,7 @@ fn build_grid(graph: &Graph) -> HashMap<i32, Point> {
 }
 
 /// The 8 ways to rotate/flip a square, as three boolean choices.
-fn orient((row, col): Point, variant: u8) -> Point {
+const fn orient((row, col): Point, variant: u8) -> Point {
     let swap_axes = variant & 1 != 0;
     let flip_first = variant & 2 != 0;
     let flip_second = variant & 4 != 0;
@@ -113,22 +114,22 @@ fn part_two(input: &str) -> String {
     let graph = parse(input);
     let mut file = File::create("data/inputs/graph.dot").expect("must write to file");
 
-    writeln!(
+    let _ = writeln!(
         file,
-        r#"graph Grid {{
+        r"graph Grid {{
   1 [style=filled,fillcolor=red]
   2 [style=filled,fillcolor=green]
   3 [style=filled,fillcolor=blue]
-  2026 [style=filled,fillcolor=magenta]"#
+  2026 [style=filled,fillcolor=magenta]"
     );
 
     for (id, conns) in graph {
-        for conn in conns.iter() {
-            writeln!(file, "  {id} -- {conn}");
+        for conn in &conns {
+            let _ = writeln!(file, "  {id} -- {conn}");
         }
     }
 
-    writeln!(file, r#"}}"#);
+    let _ = writeln!(file, r"}}");
 
     // use the generated file in https://dreampuf.github.io/GraphvizOnline/?engine=neato
     // println!("Part 2: 32,44");
